@@ -1,0 +1,47 @@
+name: bump shade
+on:
+  repository_dispatch:
+    types: [shade-release]
+  workflow_dispatch:
+    inputs:
+      version:
+        description: Version without the leading v (e.g. 1.0.1)
+        required: true
+permissions:
+  contents: write
+concurrency:
+  group: bump-shade
+  cancel-in-progress: false
+jobs:
+  bump:
+    runs-on: ubuntu-latest
+    env:
+      VERSION: ${{ github.event.client_payload.version || inputs.version }}
+      CASK: Casks/shade.rb
+      BASE: https://github.com/magia-practica/shade/releases/download
+    steps:
+      - uses: actions/checkout@v7
+      - name: Update version and checksum
+        run: |
+          set -euo pipefail
+          if ! [[ "${VERSION}" =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]]; then
+            echo "::error::Invalid version: '${VERSION}'"
+            exit 1
+          fi
+          curl -fsSL --retry 5 -o Shade.dmg "${BASE}/v${VERSION}/Shade-${VERSION}.dmg"
+          SHA="$(sha256sum Shade.dmg | cut -d' ' -f1)"
+          rm -f Shade.dmg
+          sed -i -E "s/^  version \".*\"/  version \"${VERSION}\"/" "$CASK"
+          sed -i -E "s/^  sha256 .*/  sha256 \"${SHA}\"/" "$CASK"
+          grep -E '^  (version|sha256) ' "$CASK"
+      - name: Commit
+        run: |
+          set -euo pipefail
+          if git diff --quiet; then
+            echo "Nothing to change for ${VERSION}."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -am "shade ${VERSION}"
+          git push
