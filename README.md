@@ -41,3 +41,16 @@ Timber is commercial software: your first 10 timers are free, then a one-time
 license. See [magia-practica.github.io/timber](https://magia-practica.github.io/timber/)
 for details and the [public repository](https://github.com/magia-practica/timber)
 for releases and support.
+
+## Nag
+
+```sh
+brew install --cask magia-practica/tap/nag
+```
+
+Upgrade with `brew upgrade --cask nag`. Remove it with
+`brew uninstall --cask nag`.
+
+Nag is free. See [magia-practica.github.io/nag](https://magia-practica.github.io/nag/)
+for details and the [public repository](https://github.com/magia-practica/nag)
+for releases and support.
