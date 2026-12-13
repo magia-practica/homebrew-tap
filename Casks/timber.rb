@@ -1,6 +1,6 @@
 cask "timber" do
-  version "0.0.0"
-  sha256 :no_check
+  version "1.0.7"
+  sha256 "2fdcc5c72a60a5d305879429dc8108a9ffb9d2330441784a2608b0c60e637cae"
 
   url "https://github.com/magia-practica/timber/releases/download/v#{version}/Timber-#{version}.dmg"
   name "Timber"
