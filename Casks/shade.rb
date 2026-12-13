@@ -1,6 +1,6 @@
 cask "shade" do
-  version "0.0.3"
-  sha256 "a2d1e39675a7d86db1d6d7fb01547b71f4735d66d911cad05f567f9300535c61"
+  version "0.0.0"
+  sha256 :no_check
 
   url "https://github.com/magia-practica/shade/releases/download/v#{version}/Shade-#{version}.dmg"
   name "Shade"
