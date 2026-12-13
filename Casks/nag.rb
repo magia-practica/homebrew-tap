@@ -1,6 +1,6 @@
 cask "nag" do
-  version "1.0.1"
-  sha256 "1d1d8bb65097bad7995fcd52e7021e6ae07d261f898391c5133a47a895ddcda6"
+  version "1.0.2"
+  sha256 "e1a233b3893db74ff32107ce62634ca29838ca53653a355561be5df63d9d100e"
 
   url "https://github.com/magia-practica/nag/releases/download/v#{version}/Nag-#{version}.dmg"
   name "Nag"
