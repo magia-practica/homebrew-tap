@@ -27,3 +27,17 @@ Shade is commercial software: free for 14 days, then $5 once. See
 [magia-practica.github.io/shade](https://magia-practica.github.io/shade/) for
 details and the [public repository](https://github.com/magia-practica/shade)
 for releases and support.
+
+## Timber
+
+```sh
+brew install --cask magia-practica/tap/timber
+```
+
+Upgrade with `brew upgrade --cask timber`. Remove it with
+`brew uninstall --cask timber`.
+
+Timber is commercial software: your first 10 timers are free, then a one-time
+license. See [magia-practica.github.io/timber](https://magia-practica.github.io/timber/)
+for details and the [public repository](https://github.com/magia-practica/timber)
+for releases and support.
