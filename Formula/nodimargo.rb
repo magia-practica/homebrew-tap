@@ -1,11 +1,11 @@
 # Kept current by .github/workflows/bump.yml. Edit by hand only to change structure.
 class Nodimargo < Formula
   desc "Impact analysis for Salesforce metadata"
-  homepage "https://github.com/magia-practica/nodimargo-release"
+  homepage "https://github.com/magia-practica/nodiMargo"
   version "0.4.0"
   license :cannot_represent
 
-  base = "https://github.com/magia-practica/nodimargo-release/releases/download/v#{version}"
+  base = "https://github.com/magia-practica/nodiMargo/releases/download/v#{version}"
 
   # The sha256 values are filled in by the bump workflow.
   on_macos do
