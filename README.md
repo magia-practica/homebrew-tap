@@ -11,7 +11,7 @@ brew install magia-practica/tap/nodimargo
 Upgrade with `brew upgrade nodimargo`.
 
 nodiMargo is commercial software. See the
-[release repository](https://github.com/magia-practica/nodimargo-release) for
+[release repository](https://github.com/magia-practica/nodiMargo) for
 licensing and documentation.
 
 ## Shade
