@@ -1,0 +1,63 @@
+# Points Casks/roll-call.rb at a new release of Roll Call.
+#
+# Roll Call's release workflow starts this when it publishes a release:
+#   gh api repos/magia-practica/homebrew-tap/dispatches \
+#     -f event_type=roll-call-release -f 'client_payload[version]=1.0.3'
+# It can also be run by hand from the Actions tab; leave the version empty for the latest.
+name: bump roll-call
+
+on:
+  repository_dispatch:
+    types: [roll-call-release]
+  workflow_dispatch:
+    inputs:
+      version:
+        description: Version without the leading v (e.g. 1.0.3). Empty means the latest release.
+        required: false
+
+permissions:
+  contents: write
+
+concurrency:
+  group: bump-roll-call
+  cancel-in-progress: false
+
+jobs:
+  bump:
+    runs-on: ubuntu-latest
+    env:
+      VERSION: ${{ github.event.client_payload.version || inputs.version }}
+      CASK: Casks/roll-call.rb
+      RELEASES: magia-practica/rollcall
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v7
+      - name: Update version and checksum
+        run: |
+          set -euo pipefail
+          if [ -z "${VERSION}" ]; then
+            VERSION="$(gh release view --repo "$RELEASES" --json tagName --jq .tagName)"
+            VERSION="${VERSION#v}"
+          fi
+          if ! [[ "${VERSION}" =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]]; then
+            echo "::error::Invalid version: '${VERSION}'"
+            exit 1
+          fi
+          curl -fsSL --retry 5 -o app.dmg "https://github.com/${RELEASES}/releases/download/v${VERSION}/Roll-Call-macOS.dmg"
+          SHA="$(sha256sum app.dmg | cut -d' ' -f1)"
+          rm -f app.dmg
+          sed -i -E "s/^  version \".*\"/  version \"${VERSION}\"/" "$CASK"
+          sed -i -E "s/^  sha256 .*/  sha256 \"${SHA}\"/" "$CASK"
+          grep -E '^  (version|sha256) ' "$CASK"
+          echo "VERSION=${VERSION}" >> "$GITHUB_ENV"
+      - name: Commit
+        run: |
+          set -euo pipefail
+          if git diff --quiet; then
+            echo "Nothing to change for ${VERSION}."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -am "roll-call ${VERSION}"
+          git push

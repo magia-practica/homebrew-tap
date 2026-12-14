@@ -54,3 +54,24 @@ Upgrade with `brew upgrade --cask nag`. Remove it with
 Nag is free. See [magia-practica.github.io/nag](https://magia-practica.github.io/nag/)
 for details and the [public repository](https://github.com/magia-practica/nag)
 for releases and support.
+
+## Roll Call
+
+```sh
+brew trust magia-practica/tap
+brew install --cask magia-practica/tap/roll-call
+```
+
+Homebrew asks you to trust a tap before installing from it; the first line
+does that. On a Homebrew older than 7, which has no `brew trust`, run only the
+second line.
+
+Upgrade with `brew upgrade --cask roll-call`. Remove it with
+`brew uninstall --cask roll-call`, or add `--zap` to remove your saved names
+and notes too.
+
+Roll Call is free. It used to live in its own tap, `magia-practica/rollcall`;
+`brew update` moves an installed copy here. See
+[magia-practica.github.io/rollcall](https://magia-practica.github.io/rollcall/)
+for details and the [public repository](https://github.com/magia-practica/rollcall)
+for releases.
