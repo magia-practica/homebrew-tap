@@ -24,7 +24,7 @@ jobs:
     env:
       VERSION: ${{ github.event.client_payload.version || inputs.version }}
       FORMULA: Formula/nodimargo.rb
-      BASE: https://github.com/magia-practica/nodimargo-release/releases/download
+      BASE: https://github.com/magia-practica/nodiMargo/releases/download
     steps:
       - uses: actions/checkout@v7
 
