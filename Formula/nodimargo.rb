@@ -2,7 +2,7 @@
 class Nodimargo < Formula
   desc "Impact analysis for Salesforce metadata"
   homepage "https://github.com/magia-practica/nodiMargo"
-  version "0.4.0"
+  version "0.7.0"
   license :cannot_represent
 
   base = "https://github.com/magia-practica/nodiMargo/releases/download/v#{version}"
@@ -11,22 +11,22 @@ class Nodimargo < Formula
   on_macos do
     on_arm do
       url "#{base}/nodimargo-v#{version}-aarch64-apple-darwin.tar.gz"
-      sha256 "fb34f6db2567e894bb3e15d989dceea10d0a9d29e3f7d2f94f966cef72b46ab8"
+      sha256 "dea9d878d31d4e5e621b023e5cbcf345b87d10aa211392f1c7eafdcd85f071e2"
     end
     on_intel do
       url "#{base}/nodimargo-v#{version}-x86_64-apple-darwin.tar.gz"
-      sha256 "39858f15932ff3fac2f684effc5dd41f7649a28b109820235a9979abffd4235c"
+      sha256 "4a5eedc9c226a699c824a07df1d7422b9296eb46b933d99494d6173873b1c6a3"
     end
   end
 
   on_linux do
     on_arm do
       url "#{base}/nodimargo-v#{version}-aarch64-unknown-linux-gnu.tar.gz"
-      sha256 "7adeb8266f5cee2cb1a3fa4905df65f4d8b241dd3394010bb4af4742dd59ea66"
+      sha256 "e7f8c59dea421bd5aae758661cdba98a73627d8cbbdfeacf97faa340fb95b197"
     end
     on_intel do
       url "#{base}/nodimargo-v#{version}-x86_64-unknown-linux-gnu.tar.gz"
-      sha256 "07000abb5d0ad2970658e4dfbb83becbdacad2eeef7004ff12ce74b5a8be1f92"
+      sha256 "dbd6329bd1a40e5a122363be024c1a3d83726fdc814a07a0036bfbc2a68c35c5"
     end
   end
 
